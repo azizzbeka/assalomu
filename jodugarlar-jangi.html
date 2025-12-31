@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jodugarlar jangi | Anime Uz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">Anime Uz</div>
+            <div class="lang-switcher">
+                <button id="lang-uz" class="lang-btn" aria-label="O'zbekcha">UZ</button>
+                <button id="lang-ru" class="lang-btn" aria-label="Русский">RU</button>
+            </div>
+            <nav class="nav-desktop" id="nav-desktop">
+                <ul>
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="premium.html">Premium animelar</a></li>
+                </ul>
+            </nav>
+            <button class="burger-menu" id="burger-menu" aria-label="Menyuni ochish">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <nav class="nav-mobile" id="nav-mobile">
+            <ul>
+                <li><a href="index.html">Bosh sahifa</a></li>
+                <li><a href="premium.html">Premium animelar</a></li>
+            </ul>
+        </nav>
+        <style>
+        .header {
+            position: sticky;
+            top: 0;
+            background: #23243a;
+            box-shadow: 0 2px 12px #0005;
+            z-index: 100;
+            width: 100%;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 64px;
+            padding: 0 16px;
+        }
+        .logo {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #6fa3ff;
+            letter-spacing: 2.5px;
+            text-shadow: 0 2px 8px rgba(255,76,152,0.08);
+        }
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+        }
+        .lang-btn {
+            background: none;
+            border: 1.5px solid #ffb84b;
+            color: #ffb84b;
+            border-radius: 7px;
+            padding: 2px 14px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 4px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .lang-btn:hover, .lang-btn.active {
+            background: #ffb84b;
+            color: #23243a;
+        }
+        .nav-desktop ul {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-desktop a {
+            color: #ffb84b;
+            text-decoration: none;
+            font-size: 1.08rem;
+            padding: 8px 0;
+            transition: color 0.2s;
+        }
+        .nav-desktop a:hover, .nav-desktop a:focus {
+            color: #fff;
+        }
+        .burger-menu {
+            display: none;
+            background: none;
+            border: none;
+            width: 36px;
+            height: 36px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .burger-menu span {
+            display: block;
+            height: 4px;
+            width: 28px;
+            background: #ffb84b;
+            margin: 4px 0;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        .nav-mobile {
+            display: none;
+            position: absolute;
+            top: 64px;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            background: #23243a;
+            box-shadow: 0 2px 12px #0002;
+            z-index: 9999;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 0;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+        }
+        .nav-mobile ul {
+            flex-direction: column;
+            gap: 0;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        .nav-mobile ul li {
+            margin: 0;
+            border-bottom: 1px solid #23243a;
+            padding: 0;
+            width: 100%;
+        }
+        .nav-mobile a {
+            display: block;
+            width: 100%;
+            padding: 16px 22px;
+            font-size: 1.08rem;
+            color: #ffb84b;
+            text-decoration: none;
+            border-bottom: 1px solid #232733;
+            background: transparent;
+            transition: background 0.2s, color 0.2s;
+        }
+        .nav-mobile a:hover, .nav-mobile a:focus {
+            background: #181a20;
+            color: #fff;
+        }
+        @media (max-width: 900px) {
+            .header-inner {
+                padding: 0 8px;
+            }
+        }
+        @media (max-width: 700px) {
+            .nav-desktop {
+                display: none !important;
+            }
+            .burger-menu {
+                display: flex;
+            }
+            .nav-mobile {
+                display: none;
+            }
+            .nav-mobile.open {
+                display: flex !important;
+            }
+        }
+        </style>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var burger = document.getElementById('burger-menu');
+            var nav = document.getElementById('nav-mobile');
+            function closeMenuOnResize() {
+                if(window.innerWidth > 700) nav.classList.remove('open');
+            }
+            if (burger && nav) {
+                burger.addEventListener('click', function() {
+                    nav.classList.toggle('open');
+                });
+                window.addEventListener('resize', closeMenuOnResize);
+            }
+        });
+        </script>
+    </header>
+    <main style="max-width:900px;margin:0 auto;padding:32px 8px;">
+        <h1 style="color:#ffb84b;font-size:2rem;margin-bottom:18px;">Jodugarlar jangi</h1>
+        <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;">
+            <img src="images/jodugarlar-jangi.jpg" alt="Jodugarlar jangi" style="width:220px;height:320px;object-fit:cover;border-radius:16px;box-shadow:0 4px 24px #0005;">
+            <div style="flex:1;min-width:220px;">
+                <div style="margin-bottom:10px;">
+                    <span style="color:#b2b6c8;font-size:1.05rem;">Davlati: <b style='color:#ffb84b'>Yaponiya</b></span> |
+                    <span style="color:#b2b6c8;font-size:1.05rem;">Yili: <b style='color:#ffb84b'>2022</b></span> |
+                    <span style="color:#b2b6c8;font-size:1.05rem;">Janri: <b style='color:#ffb84b'>Fantaziya, Jangari, Sehr</b></span>
+                </div>
+                <div style="margin-bottom:12px;color:#ffb84b;font-weight:600;">Qisqacha:</div>
+                <div style="margin-bottom:12px;color:#fff;">Jodugarlar va sehrgarlar o‘rtasidagi epik janglar, do‘stlik va sadoqat haqida hikoya qiluvchi anime. Har bir qismda yangi sarguzasht va syurprizlar kutadi!</div>
+                <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <span style="background:#23243a;color:#ffb84b;padding:4px 10px;border-radius:8px;font-size:0.98rem;">2025-12-29 15:00:00</span>
+                    <span style="background:#23243a;color:#ffb84b;padding:4px 10px;border-radius:8px;font-size:0.98rem;">👁 3093</span>
+                </div>
+                <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center;">
+                    <button style="background:#232; color:#6f6; border:none; border-radius:6px; padding:4px 12px; font-size:1.1rem; cursor:pointer;">👍 29</button>
+                    <button style="background:#232; color:#f66; border:none; border-radius:6px; padding:4px 12px; font-size:1.1rem; cursor:pointer;">👎 1</button>
+                </div>
+                <div style="margin-top:32px;">
+                    <div class="responsive-video-wrapper">
+                        <div id="episode-player"></div>
+                    </div>
+                        <style>
+                        .responsive-video-wrapper {
+                            width: 100%;
+                            max-width: 700px;
+                            margin-bottom: 24px;
+                            aspect-ratio: 16/9;
+                            background: #222;
+                            border-radius: 10px;
+                            overflow: hidden;
+                            position: relative;
+                        }
+                        .responsive-video-wrapper iframe {
+                            width: 100%;
+                            height: 100%;
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            border-radius: 10px;
+                        }
+                        @media (max-width: 700px) {
+                            .responsive-video-wrapper {
+                                max-width: 100vw;
+                                min-width: 0;
+                            }
+                        }
+                        </style>
+                    <div style="color:#ffb84b;font-size:1.25rem;font-weight:700;margin-bottom:12px;">Qismlar</div>
+                    <div id="episode-buttons" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Qismlar ro'yxati (namuna uchun 5 ta qism)
+        // Har bir video uchun to'g'ri iframe URL yozing, masalan mover.uz dan olganingizni shu yerga joylang
+        const episodes = [
+            { title: '1-qism', video: 'https://mover.uz/video/embed/28ol6TtZ' },
+            { title: '2-qism', video: 'https://mover.uz/video/embed/your-mover-id2/' },
+            { title: '3-qism', video: 'https://mover.uz/video/embed/your-mover-id3/' },
+            { title: '4-qism', video: 'https://mover.uz/video/embed/your-mover-id4/' },
+            { title: '5-qism', video: 'https://mover.uz/video/embed/your-mover-id5/' }
+        ];
+    function renderEpisodes() {
+      const btns = document.getElementById('episode-buttons');
+      btns.innerHTML = '';
+      episodes.forEach((ep, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = ep.title;
+        btn.className = 'batafsil-btn';
+        btn.style.margin = '2px';
+        btn.onclick = () => showEpisode(i);
+        btns.appendChild(btn);
+      });
+      showEpisode(0);
+    }
+        function showEpisode(idx) {
+            const player = document.getElementById('episode-player');
+            player.innerHTML = `<iframe src="${episodes[idx].video}" width="100%" height="360" frameborder="0" allowfullscreen style="border-radius:10px;"></iframe>`;
+            // Highlight active button
+            Array.from(document.getElementById('episode-buttons').children).forEach((b, i) => {
+                b.style.background = i === idx ? '#ffb84b' : '';
+                b.style.color = i === idx ? '#23243a' : '';
+            });
+        }
+    document.addEventListener('DOMContentLoaded', renderEpisodes);
+    </script>
+</body>
+</html>

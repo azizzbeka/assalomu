@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Uz - Eng yaxshi animelar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <div id="lang-warning-modal" style="display:none;position:fixed;z-index:9999;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;">
+            <div style="background:#23243a;color:#fff;padding:32px 24px 24px 24px;border-radius:14px;max-width:90vw;width:400px;box-shadow:0 8px 32px #0007;position:relative;text-align:center;">
+                <div style="font-size:1.25rem;font-weight:600;margin-bottom:12px;">Внимание!</div>
+                <div id="lang-warning-text" style="margin-bottom:18px;">В данный момент названия аниме и их описания доступны только на узбекском языке. Мы работаем над добавлением русского языка. Спасибо за понимание!</div>
+                <button id="close-lang-warning" style="background:#ffb84b;color:#23243a;font-weight:600;padding:7px 22px;border:none;border-radius:6px;cursor:pointer;font-size:1.08rem;">Понятно</button>
+            </div>
+        </div>
+    <header class="header"> 
+        <div class="logo">Anime Uz</div>
+        <div class="lang-switcher" style="display:inline-block; margin-left:20px;">
+            <button id="lang-uz" class="lang-btn" aria-label="O'zbekcha">UZ</button>
+            <button id="lang-ru" class="lang-btn" aria-label="Русский">RU</button>
+        </div>
+        <nav class="nav-desktop" id="nav-desktop">
+            <ul>
+                <!-- ...existing nav items... -->
+                <li><a href="index.html"><span class="lang-uz">Bosh sahifa</span><span class="lang-ru" style="display:none;">Главная</span></a></li>
+                <li><a href="#" class="nav-anime-link"><span class="lang-uz">Animelar</span><span class="lang-ru" style="display:none;">Аниме</span></a></li>
+                <li><a href="#" class="nav-genres-link"><span class="lang-uz">Janrlar</span><span class="lang-ru" style="display:none;">Жанры</span></a></li>
+                <li><a href="#" class="nav-years-link"><span class="lang-uz">Yillar</span><span class="lang-ru" style="display:none;">Годы</span></a></li>
+                <li><a href="#saqlanganlar" id="saved-link"><span class="lang-uz">Saqlanganlar</span><span class="lang-ru" style="display:none;">Сохранённые</span></a></li>
+                <li><a href="category-news.html" id="news-link"><span class="lang-uz">Yangiliklar</span><span class="lang-ru" style="display:none;">Новости</span></a></li>
+                <li><button id="login-register-btn" class="login-register-btn"><span class="lang-uz">Kirish / Ro'yxatdan o'tish</span><span class="lang-ru" style="display:none;">Войти / Регистрация</span></button></li>
+                <li><a href="anime-edits.html" id="anime-edit-link"><span class="lang-uz">Anime Editlar</span><span class="lang-ru" style="display:none;">Аниме эдиты</span></a></li>
+                <li id="user-profile-nav" style="display:none;align-items:center;gap:8px;cursor:pointer;">
+                    <img id="user-avatar-nav" src="images/default-avatar.png" alt="Avatar" style="width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle;">
+                    <span id="user-name-span" style="color:#ffb84b;font-weight:700;margin-left:4px;"></span>
+                </li>
+            </ul>
+        </nav>
+        <div class="mobile-nav-wrap">
+            <div class="mobile-header-actions">
+                <button class="burger-new" id="burger-new" aria-label="Menyuni ochish">
+                    <span></span><span></span><span></span>
+                </button>
+                <a href="profile.html" class="mobile-profile-btn" aria-label="Profilga kirish">
+                    <img src="images/default-avatar.png" alt="Profil" class="mobile-profile-avatar">
+                </a>
+            </div>
+            <nav class="nav-new" id="nav-new">
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <span class="lang-uz">Bosh sahifa</span>
+                            <span class="lang-ru" style="display:none;">Главная</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-anime-link">
+                            <span class="lang-uz">Animelar</span>
+                            <span class="lang-ru" style="display:none;">Аниме</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-genres-link">
+                            <span class="lang-uz">Janrlar</span>
+                            <span class="lang-ru" style="display:none;">Жанры</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-years-link">
+                            <span class="lang-uz">Yillar</span>
+                            <span class="lang-ru" style="display:none;">Годы</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#saqlanganlar" id="saved-link">
+                            <span class="lang-uz">Saqlanganlar</span>
+                            <span class="lang-ru" style="display:none;">Сохранённые</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="category-news.html" id="news-link">
+                            <span class="lang-uz">Yangiliklar</span>
+                            <span class="lang-ru" style="display:none;">Новости</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="anime-edits.html" id="anime-edit-link">
+                            <span class="lang-uz">Anime Editlar</span>
+                            <span class="lang-ru" style="display:none;">Аниме эдиты</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <style>
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 36px;
+            left: 0;
+            background: #181a20;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px #0005;
+            min-width: 210px;
+            z-index: 1000;
+            flex-direction: column;
+            padding: 10px 0;
+        }
+        .dropdown-menu li {
+            list-style: none;
+        }
+        .dropdown-menu a {
+            color: #fff;
+            display: block;
+            padding: 10px 22px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.08rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        .dropdown-menu a:hover {
+            background: #3bb6ff;
+            color: #23243a;
+        }
+        .dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu {
+            display: flex;
+        }
+        .dropdown-toggle span {
+            margin-left: 4px;
+        }
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+        .nav-desktop ul {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-desktop a {
+            color: #ffb84b;
+            text-decoration: none;
+            font-size: 1.08rem;
+            padding: 8px 0;
+            transition: color 0.2s;
+        }
+        .nav-desktop a:hover, .nav-desktop a:focus {
+            color: #fff;
+        }
+        .mobile-nav-wrap {
+            display: none;
+        }
+        @media (max-width: 700px) {
+                .mobile-header-actions {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    justify-content: flex-end;
+                    gap: 2px;
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    height: 64px;
+                    padding: 0 10px 0 0;
+                    z-index: 10002;
+                }
+                .mobile-profile-btn {
+                    display: flex;
+                    align-items: center;
+                    background: none;
+                    border: none;
+                    padding: 0;
+                    cursor: pointer;
+                    z-index: 10002;
+                    margin: 0;
+                }
+                .mobile-profile-avatar {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    border: 2px solid #ffb84b;
+                    background: #fff;
+                    box-shadow: 0 2px 8px #0003;
+                }
+                .mobile-nav-wrap {
+                    flex-direction: row;
+                    justify-content: flex-end;
+                    align-items: center;
+                    gap: 0;
+                }
+            .nav-desktop {
+                display: none !important;
+            }
+            .mobile-nav-wrap {
+                display: flex;
+                align-items: center;
+                width: 100%;
+            }
+            .burger-new {
+                display: block;
+                background: none;
+                border: none;
+                width: 36px;
+                height: 36px;
+                position: relative;
+                margin-left: auto;
+                cursor: pointer;
+                z-index: 10001;
+            }
+            .burger-new span {
+                display: block;
+                height: 4px;
+                width: 100%;
+                background: #ffb84b;
+                margin: 6px 0;
+                border-radius: 2px;
+                transition: 0.3s;
+            }
+            .nav-new {
+                display: none;
+                position: absolute;
+                top: 56px;
+                left: 0;
+                right: 0;
+                width: 100vw;
+                background: #23243a;
+                box-shadow: 0 2px 12px #0002;
+                z-index: 9999;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0;
+                border-bottom-left-radius: 14px;
+                border-bottom-right-radius: 14px;
+            }
+            .nav-new.open {
+                display: flex !important;
+            }
+            .nav-new ul {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            .nav-new ul li {
+                margin: 0;
+                border-bottom: 1px solid #23243a;
+                padding: 0;
+                width: 100%;
+            }
+            .nav-new a {
+                display: block;
+                width: 100%;
+                padding: 16px 22px;
+                font-size: 1.08rem;
+                color: #ffb84b;
+                text-decoration: none;
+                border-bottom: 1px solid #232733;
+                background: transparent;
+                transition: background 0.2s, color 0.2s;
+            }
+            .nav-new a:hover, .nav-new a:focus {
+                background: #181a20;
+                color: #fff;
+            }
+        }
+        </style>
+    </header>
+        <!-- Login/Registration Modal -->
+        <div id="login-register-modal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close" id="close-login-register">&times;</span>
+                <div class="modal-tabs">
+                    <button class="tab-btn active" id="login-tab">Kirish</button>
+                    <button class="tab-btn" id="register-tab">Ro'yxatdan o'tish</button>
+                </div>
+                <div class="tab-content" id="login-content">
+                    <form id="login-form">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" name="email" required>
+                        <label for="login-password">Parol:</label>
+                        <input type="password" id="login-password" name="password" required>
+                        <button type="submit">Kirish</button>
+                    </form>
+                </div>
+                <div class="tab-content" id="register-content" style="display:none;">
+                    <form id="register-form">
+                        <label for="register-email">Email:</label>
+                        <input type="email" id="register-email" name="email" required>
+                        <label for="register-password">Parol:</label>
+                        <input type="password" id="register-password" name="password" required>
+                        <label for="register-confirm-password">Parolni tasdiqlang:</label>
+                        <input type="password" id="register-confirm-password" name="confirm-password" required>
+                        <button type="submit">Ro'yxatdan o'tish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <section class="hero">
+        <div id="amedia-banner-carousel"></div>
+        <div class="amedia-banner-controls">
+            <button id="amedia-banner-prev" aria-label="Oldingi banner">&#8592;</button>
+            <button id="amedia-banner-next" aria-label="Keyingi banner">&#8594;</button>
+        </div>
+        <!-- ...existing code... -->
+        <div class="search-filters" style="position:relative;">
+            <input type="text" id="search-input" data-i18n-placeholder="search-placeholder" placeholder="Anime nomini qidirish…" autocomplete="off">
+            <div id="search-suggestions"></div>
+            <select id="genre-filter">
+                <option value="" data-i18n="filter-genre">Janrni tanlang</option>
+            </select>
+            <select id="year-filter">
+                <option value="" data-i18n="filter-year">Yilni tanlang</option>
+            </select>
+        </div>
+    </section>
+    <section class="carousel" id="featured-carousel">
+        <!-- Featured anime carousel will be rendered here -->
+    </section>
+
+    <!-- Yangiliklar (News) vertical section removed as requested -->
+    <main>
+        <div id="recently-viewed" style="display:none;margin-bottom:32px;"></div>
+        <!-- PREMIUM ANIMELAR BLOKI (faqat login bo'lganlar uchun) -->
+        <section id="premium-anime-section" style="display:none; margin-bottom:32px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+                <h2 style="color:#ffb84b; font-size:1.5rem; margin:0;">Premium animelar</h2>
+                <a href="premium.html" style="background:#ffb84b;color:#23243a;font-weight:700;padding:7px 18px;border-radius:7px;text-decoration:none;font-size:1.08rem;">Barchasini ko‘rish</a>
+            </div>
+            <div class="anime-grid" id="premium-anime-grid">
+                <!-- Premium anime cards will be rendered here -->
+            </div>
+        </section>
+        <!-- Oddiy animelar -->
+        <div class="anime-grid" id="anime-grid">
+            <!-- Anime cards will be rendered here -->
+        </div>
+        <!-- Premium anime modal -->
+        <div id="premium-anime-modal" class="modal" style="display:none;z-index:10010;">
+            <div class="modal-content" style="max-width:95vw;width:420px;">
+                <span class="close" id="close-premium-anime-modal">&times;</span>
+                <div id="premium-anime-modal-content"></div>
+            </div>
+        </div>
+        <style>
+        /* .main-news-vertical styles removed */
+                @media (max-width: 600px) {
+                    .rv-list {
+                        flex-wrap: wrap;
+                        justify-content: center;
+                        max-width: 100vw;
+                        row-gap: 10px;
+                    }
+                    .rv-item {
+                        margin-bottom: 0;
+                        margin-right: 0;
+                        width: 42vw;
+                        min-width: 110px;
+                        max-width: 44vw;
+                        height: 130px;
+                        min-height: 130px;
+                        max-height: 130px;
+                    }
+                    .rv-item img {
+                        width: 60px;
+                        height: 80px;
+                    }
+                    .rv-item span {
+                        max-width: 90px;
+                    }
+                }
+        #recently-viewed {
+            background: #23243a;
+            border-radius: 14px;
+            padding: 18px 18px 10px 18px;
+            margin: 0 auto 32px auto;
+            max-width: 1200px;
+            box-shadow: 0 2px 12px #0002;
+        }
+        .rv-title {
+            color: #ffb84b;
+            font-size: 1.18rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .rv-list {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .rv-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #fff;
+            background: #181a20;
+            border-radius: 10px;
+            padding: 8px 10px 6px 10px;
+            width: 90px;
+            min-width: 90px;
+            max-width: 90px;
+            height: 130px;
+            min-height: 130px;
+            max-height: 130px;
+            transition: box-shadow 0.2s, background 0.2s;
+            box-shadow: 0 1px 6px #0001;
+        }
+        .rv-item img {
+            width: 60px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            background: #fff;
+        }
+        .rv-item span {
+            font-size: 0.98rem;
+            text-align: center;
+            color: #ffb84b;
+            margin-top: 2px;
+            word-break: break-word;
+            width: 100%;
+            max-width: 80px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: block;
+        }
+        .rv-item:hover {
+            background: #2d2e3a;
+            box-shadow: 0 2px 12px #0003;
+        }
+        </style>
+        <div class="empty-state" id="empty-state" style="display:none;" data-i18n="empty-state">Hech qanday anime topilmadi</div>
+    </main>
+    <div id="notification-modal"></div>
+    <!-- Profil Modal -->
+    <div id="profile-modal" class="modal" style="display:none;">
+        <div class="modal-content" style="max-width:370px;text-align:center;max-height:80vh;overflow-y:auto;">
+            <span class="close" id="close-profile-modal">&times;</span>
+            <form id="profile-form">
+                <label id="avatar-label" style="display:block;cursor:pointer;position:relative;width:90px;margin:0 auto 10px auto;">
+                    <img src="images/default-avatar.png" alt="Avatar" class="profile-avatar" id="modalProfileAvatar" style="width:90px;height:90px;border-radius:50%;object-fit:cover;margin-bottom:0;border:2.5px solid #3bb6ff;transition:border 0.2s;">
+                    <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+                    <span id="avatar-hover-text" style="display:none;position:absolute;top:0;left:0;width:90px;height:90px;background:rgba(0,0,0,0.45);color:#fff;font-size:0.95rem;align-items:center;justify-content:center;border-radius:50%;font-weight:600;">O‘zgartirish</span>
+                </label>
+                <div style="font-size:0.95rem;color:#3bb6ff;margin-bottom:10px;">Avatarni o‘zgartirish</div>
+                <input type="text" id="modalProfileNameInput" style="margin:10px 0 5px 0;width:90%;padding:7px;border-radius:6px;border:1.5px solid #3bb6ff;font-size:1.08rem;background:#181a20;color:#fff;" placeholder="Ismingiz">
+                <input type="email" id="modalProfileEmailInput" style="margin:0 0 18px 0;width:90%;padding:7px;border-radius:6px;border:1.5px solid #3bb6ff;font-size:1.08rem;background:#181a20;color:#fff;" placeholder="Email">
+                <button type="submit" id="save-profile-btn" style="margin:5px 10px 0 10px;padding:8px 18px;border:none;border-radius:5px;background:#007bff;color:#fff;cursor:pointer;">Saqlash</button>
+                <button type="button" id="logout-btn" style="margin:5px 10px 0 10px;padding:8px 18px;border:none;border-radius:5px;background:#dc3545;color:#fff;cursor:pointer;">Chiqish</button>
+                            <hr style="margin:18px 0 10px 0;border:0;border-top:1.5px solid #3bb6ff;">
+                            <div id="profile-favorites-block" style="text-align:left;">
+                                <div style="color:#ffb84b;font-weight:600;font-size:1.08rem;margin-bottom:7px;">Sevimli animelar</div>
+                                <ul id="profile-favorites-list" style="padding-left:0;list-style:none;margin:0 0 10px 0;max-height:120px;overflow-y:auto;"></ul>
+                                <div id="profile-favorites-empty" style="color:#b2b6c8;font-size:0.98rem;display:none;">Sevimli animelar yo‘q</div>
+                            </div>
+                            <div id="profile-stats-block" style="text-align:left;margin-top:12px;">
+                                <div style="color:#3bb6ff;font-weight:600;font-size:1.08rem;margin-bottom:7px;">Ko‘rilgan animelar statistikasi</div>
+                                <div id="profile-stats-info" style="color:#fff;font-size:0.98rem;"></div>
+                            </div>
+                            <div id="profile-badge-block" style="text-align:left;margin-top:12px;">
+                                <div style="color:#ffb84b;font-weight:600;font-size:1.08rem;margin-bottom:7px;">Daraja</div>
+                                <div id="profile-badge-info" style="color:#fff;font-size:1.05rem;"></div>
+                            </div>
+                            <div id="profile-settings-block" style="text-align:left;margin-top:12px;">
+                                                <div id="profile-recently-block" style="text-align:left;margin-top:12px;">
+                                                    <div style="color:#ffb84b;font-weight:600;font-size:1.08rem;margin-bottom:7px;">So‘nggi ko‘rilgan animelar</div>
+                                                    <ul id="profile-recently-list" style="padding-left:0;list-style:none;margin:0 0 10px 0;max-height:120px;overflow-y:auto;"></ul>
+                                                    <div id="profile-recently-empty" style="color:#b2b6c8;font-size:0.98rem;display:none;">So‘nggi ko‘rilgan animelar yo‘q</div>
+                                                </div>
+                                <div style="color:#3bb6ff;font-weight:600;font-size:1.08rem;margin-bottom:7px;">Sozlamalar</div>
+                                <div style="margin-bottom:7px;">
+                                    <label for="profile-lang-select" style="color:#fff;">Til:</label>
+                                    <select id="profile-lang-select" style="margin-left:7px;padding:3px 8px;border-radius:6px;">
+                                        <option value="uz">O'zbekcha</option>
+                                        <option value="ru">Русский</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="profile-theme-select" style="color:#fff;">Tema:</label>
+                                    <select id="profile-theme-select" style="margin-left:7px;padding:3px 8px;border-radius:6px;">
+                                        <option value="dark">Tungi</option>
+                                        <option value="light">Kunduzgi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            </div>
+            </form>
+        </div>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" title="Tungi/Kunduz rejim">🌙</button>
+    <!-- ...footer yangi versiyasi pastda joylashgan... -->
+    <div id="saved-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2 data-i18n="saved-title">Saqlangan animelar</h2>
+            <ul id="saved-list"></ul>
+        </div>
+    </div>
+        <script src="script.js"></script>
+</main>
+<script>
+// DEMO: Foydalanuvchi login bo'lganini tekshirish (real loyihada backend/token orqali tekshiriladi)
+const isLoggedIn = true; // Demo uchun true, realda dinamik bo'ladi
+
+// Premium animelar ro'yxati (demo uchun statik, realda backenddan keladi)
+const premiumAnimeList = [
+    {
+        title: 'Solo Leveling',
+        year: 2024,
+        genres: 'Action, Fantasy',
+        desc: 'Juda mashhur yangi anime. Faqat premium foydalanuvchilar uchun.',
+        thumb: 'images/solo-leveling.jpg',
+        video: 'https://mover.uz/video/embed/your-mover-id1/'
+    },
+    {
+        title: 'Attack on Titan Final',
+        year: 2023,
+        genres: 'Action, Drama',
+        desc: 'Final mavsum. Premiumda to‘liq tomosha qiling.',
+        thumb: 'images/aot-final.jpg',
+        video: 'premium.html'
+    }
+];
+
+function renderPremiumAnimeBlock() {
+    if (!isLoggedIn) return;
+    document.getElementById('premium-anime-section').style.display = 'block';
+    const grid = document.getElementById('premium-anime-grid');
+    grid.innerHTML = '';
+    premiumAnimeList.forEach((anime, idx) => {
+        const card = document.createElement('div');
+        card.className = 'anime-card';
+        card.style.cursor = 'pointer';
+        card.innerHTML = `
+            <img src="${anime.thumb}" alt="${anime.title}" />
+            <div class="anime-info">
+                <div class="anime-title">${anime.title}</div>
+                <div class="anime-genres">${anime.genres}</div>
+                <div class="anime-year">${anime.year}</div>
+                <a class="batafsil-btn" href="${anime.video}" target="_blank" style="display:block;text-align:center;">Tomosha qilish</a>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function showPremiumAnimeModal(idx) {
+    const anime = premiumAnimeList[idx];
+    const modal = document.getElementById('premium-anime-modal');
+    const content = document.getElementById('premium-anime-modal-content');
+    content.innerHTML = `
+        <div style="font-size:1.25rem;font-weight:700;color:#ffb84b;margin-bottom:8px;">${anime.title}</div>
+        <div style="color:#b2b6c8;font-size:1.05rem;margin-bottom:8px;">${anime.genres} | ${anime.year}</div>
+        <div style="margin-bottom:12px;">${anime.desc}</div>
+        <div style="width:100%;aspect-ratio:16/9;background:#222;border-radius:10px;overflow:hidden;">
+            <iframe src="${anime.video}" width="100%" height="240" frameborder="0" allowfullscreen style="border-radius:10px;"></iframe>
+        </div>
+    `;
+    modal.style.display = 'flex';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (isLoggedIn) renderPremiumAnimeBlock();
+    document.body.addEventListener('click', function(e) {
+        if (e.target.matches('.batafsil-btn[data-premium-idx]')) {
+            const idx = e.target.getAttribute('data-premium-idx');
+            showPremiumAnimeModal(idx);
+        }
+        if (e.target.id === 'close-premium-anime-modal') {
+            document.getElementById('premium-anime-modal').style.display = 'none';
+        }
+    });
+});
+</script>
+</body>
+
+<footer class="footer anime-footer-uz">
+    <div class="footer-uz-wrap sorted">
+        <div class="footer-uz-col">
+            <div class="footer-uz-logo">🎬 <span>Anime Uz</span></div>
+            <div class="footer-uz-desc" data-i18n="footer-desc">
+                Biz anime ixlosmandlari uchun sifatli va qulay tomosha platformasini taqdim etamiz.<br>
+                Saytimizdagi animelarning bir qismi jamoamiz tomonidan dublyaj qilingan, qolgan kontent esa boshqa professional studiyalardan olingan.<br>
+                <span class="footer-uz-slogan" data-i18n="footer-slogan">“Anime — yurakdan yurakka!”</span>
+            </div>
+        </div>
+        <div class="footer-uz-col">
+            <h4 data-i18n="footer-sections">Sayt bo‘limlari</h4>
+            <ul class="footer-uz-list">
+                <li><a href="#" data-i18n="footer-link-home" class="footer-anime-link">Bosh sahifa</a></li>
+                <li><a href="#" data-i18n="footer-link-anime" class="footer-anime-link">Animelar</a></li>
+                <li><a href="#" data-i18n="footer-link-genres" class="footer-genres-link">Janrlar</a></li>
+                <li><a href="#" data-i18n="footer-link-years" class="footer-years-link">Yillar</a></li>
+                <li><a href="news.html" data-i18n="footer-link-news" class="footer-news-link">Yangiliklar</a></li>
+            </ul>
+        </div>
+        <div class="footer-uz-col">
+            <h4 data-i18n="footer-contact">Biz bilan aloqa</h4>
+            <ul class="footer-uz-list">
+                <li><span data-i18n="footer-link-telegram">Telegram:</span> <a href="https://t.me/user_shoyo" target="_blank" data-i18n="footer-link-email">@user_shoyo</a></li>
+                <li><span data-i18n="footer-link-tel">Tel:</span> <a href="tel:+9980000000000" data-i18n="footer-link-phone">+998 00 00 00 00</a></li>
+            </ul>
+            <h4 data-i18n="footer-partners">Hamkorlar</h4>
+            <ul class="footer-uz-list">
+                <li><a href="https://uzanime.uz" target="_blank" data-i18n="footer-link-uzanime">UzAnime</a></li>
+                <li><a href="https://aniplus.uz" target="_blank" data-i18n="footer-link-aniplus">AniPlus</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-uz-socials amedia-style center-social">
+        <h4 data-i18n="footer-socials">Biz ijtimoiy tarmoqlarda</h4>
+        <div class="footer-social">
+            <a href="#" title="Telegram"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" alt="Telegram" /></a>
+            <a href="#" title="Instagram"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" /></a>
+            <a href="#" title="YouTube"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube" /></a>
+        </div>
+    </div>
+    <div class="footer-uz-bottom">
+        <span data-i18n="footer-copyright">&copy; 2025 Anime Uz. Barcha huquqlar himoyalangan. | Made with <span style="color:#ff4b4b">❤</span> in Uzbekistan</span>
+    </div>
+
+
+<!-- AI Yordamchi (Chatbot) -->
+<button id="chatbot-btn" class="ai-chatbot-btn" aria-label="AI yordamchi ochish">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxfM86cj6kM9FqKxRvRMilywNl2DkMlNNUlA&s" alt="AI" style="width:32px;height:32px;border-radius:50%;margin-right:0;">
+</button>
+<div id="chatbot-window" class="ai-chatbot-window" style="display:none;">
+    <div class="ai-chatbot-header">
+        <div class="ai-chatbot-header-left">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxfM86cj6kM9FqKxRvRMilywNl2DkMlNNUlA&s" alt="AI" class="ai-chatbot-avatar">
+            <div>
+                <div class="ai-chatbot-title">Kiwei AI <span style="font-size:1.1em;">✨</span></div>
+                <div class="ai-chatbot-status">AVTO-JAVOB</div>
+            </div>
+        </div>
+        <button id="chatbot-close" class="ai-chatbot-close" aria-label="Yopish">✖</button>
+    </div>
+    <div id="chatbot-messages" class="ai-chatbot-messages"></div>
+    <form id="chatbot-form" class="ai-chatbot-form">
+        <input id="chatbot-input" type="text" placeholder="Savol bering..." autocomplete="off" />
+        <button type="submit" aria-label="Yuborish">➤</button>
+    </form>
+</div>
+</footer>
+<script src="chatbot-db.js"></script>
+</html>
